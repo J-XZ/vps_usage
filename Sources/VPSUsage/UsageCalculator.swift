@@ -3,10 +3,7 @@ import Foundation
 enum UsageCalculator {
     static func menuBarText(from snapshot: UsageSnapshot) -> String {
         let remainingRounded = max(0, Int(round(snapshot.remainingGB)))
-        let remainingPercent = snapshot.totalGB > 0
-            ? ((snapshot.remainingGB / snapshot.totalGB) * 100)
-            : 0
-        let percentText = String(format: "%.1f", max(0, min(remainingPercent, 100)))
+        let percentText = String(format: "%.1f", snapshot.remainingPercent)
         return "\(snapshot.daysLeft)天|\(remainingRounded)GB(\(percentText)%)"
     }
 
@@ -14,8 +11,8 @@ enum UsageCalculator {
         let used = format(snapshot.usedGB)
         let total = format(snapshot.totalGB)
         let remaining = format(snapshot.remainingGB)
-        let percent = String(format: "%.1f", snapshot.usagePercent)
-        return "已用 \(used) GB / 总量 \(total) GB (剩余 \(remaining) GB, \(percent)%)"
+        let percent = String(format: "%.1f", snapshot.remainingPercent)
+        return "已用 \(used) GB / 总量 \(total) GB (剩余 \(remaining) GB, 剩余 \(percent)%)"
     }
 
     static func format(_ value: Double) -> String {

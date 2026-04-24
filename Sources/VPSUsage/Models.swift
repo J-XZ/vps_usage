@@ -22,9 +22,16 @@ struct UsageSnapshot {
         max(totalGB - usedGB, 0)
     }
 
-    var usagePercent: Double {
+    /// 已用流量占总配额比例（0~100）
+    var usedPercent: Double {
         guard totalGB > 0 else { return 0 }
         return min(max((usedGB / totalGB) * 100, 0), 100)
+    }
+
+    /// 剩余可用流量占总配额比例（0~100）
+    var remainingPercent: Double {
+        guard totalGB > 0 else { return 0 }
+        return min(max((remainingGB / totalGB) * 100, 0), 100)
     }
 
     var daysLeft: Int {
